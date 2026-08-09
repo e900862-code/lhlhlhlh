@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+    <script type="text/javascript">
+        // Simples redirecionamento para a raiz do projeto
+        var path = window.location.pathname;
+        var parts = path.split('/');
+        var base = "/";
+        
+        // Se estiver no github.io, preserva o nome do repositório no redirecionamento
+        if (window.location.hostname.includes("github.io")) {
+            if (parts[1] && parts[1] !== "index.html" && parts[1] !== "404.html") {
+                base = "/" + parts[1] + "/";
+            }
+        }
+        window.location.href = base;
+    </script>
+</head>
+<body>
+    Redirecting to home...
+</body>
+</html>
